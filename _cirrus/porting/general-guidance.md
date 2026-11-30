@@ -33,6 +33,12 @@ Make sure you have the following line in your `~/.bash_profile` on Cirrus:
 
 There are no serial nodes on Cirrus.  Jobs that used to run on the ARCHER2 serial nodes should be configured to run on a compute node non-exclusively.
 
+Specify the number of tasks (cores) required (e.g. ``--ntasks=2``) and make sure you are **not** specifying ``--exclusive=""``. 
+
+Jobs are allocated memory according to how many cores are requested, around 2.7 GB per task, so if your job need  more memory, request more cores accordingly. 
+
+See https://docs.cirrus.ac.uk/user-guide/batch/#serial-jobs for full details. 
+
 ## Globus 
 
 **TODO** Advise to run pptransfer tasks on a login node (cylc use platform = cirrus-bg) to avoid being changed for data transfer and needing to have .globus file in /epccfs??????
