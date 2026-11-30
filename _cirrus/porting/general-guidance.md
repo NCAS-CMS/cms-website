@@ -6,8 +6,6 @@ permalink: '/cirrus/porting/general-guidance/'
 breadcrumb: true
 ---
 
-{% include alert warning='Under Development' %}
-
 ## General PUMA2/Cirrus setup info
 
 ### Setting up connection to PUMA2
@@ -38,10 +36,6 @@ Specify the number of tasks (cores) required (e.g. ``--ntasks=2``) and make sure
 Jobs are allocated memory according to how many tasks are requested, around 2.7 GB per task, so if your job need  more memory, request more tasks accordingly. 
 
 For further details, see the [Cirrus serial jobs documentation.](https://docs.cirrus.ac.uk/user-guide/batch/#serial-jobs)
-
-## Globus 
-
-**TODO** Advise to run pptransfer tasks on a login node (cylc use platform = cirrus-bg) to avoid being changed for data transfer and needing to have .globus file in /epccfs??????
 
 ## Efficient use of Compute Nodes
 
