@@ -35,7 +35,7 @@ There are no serial nodes on Cirrus.  Jobs that used to run on the ARCHER2 seria
 
 Specify the number of tasks (cores) required (e.g. ``--ntasks=2``) and make sure you are **not** specifying ``--exclusive=""``. 
 
-Jobs are allocated memory according to how many cores are requested, around 2.7 GB per task, so if your job need  more memory, request more tasks accordingly. 
+Jobs are allocated memory according to how many tasks are requested, around 2.7 GB per task, so if your job need  more memory, request more tasks accordingly. 
 
 For further details, see the [Cirrus serial jobs documentation.](https://docs.cirrus.ac.uk/user-guide/batch/#serial-jobs)
 
