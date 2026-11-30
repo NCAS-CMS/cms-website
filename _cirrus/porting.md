@@ -5,12 +5,11 @@ subheadline: Porting a UM Suite to Cirus
 permalink: '/cirrus/porting/'
 breadcrumb: true
 ---
+CMS are in the process of finalising ports of some standard UM configurations as well as putting together guidance on how to migrate your own UM workflows.
 
-Unfortunately as UM suites can be configured in many ways and there's no "standard" UM suite setup it is difficult to provide a comprehensive set of porting instructions.  We provide a ["quick start"]({{'/cirrus/porting/quick-stat/' | relative_url }}) guide which should be appropriate for most UM13.x versions and then further detailed guidance covering changes to the suite site `*.rc`/`*.cylc` files for the move to Cirrus.
+Information will appear here as it becomes available.
 
 * [General Guidance]({{'/cirrus/porting/general-guidance/' | relative_url }})
-* [Quick Start Instructions]({{'/cirrus/porting/quick-start/' | relative_url }})
-* [Detailed information on how to change a site/archer2.rc file to site/cirrus.rc]({{ '/cirrus/porting/detailed/' | relative_url }})
 
 
 ## Ported UM Workflows
