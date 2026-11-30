@@ -37,7 +37,7 @@ Specify the number of tasks (cores) required (e.g. ``--ntasks=2``) and make sure
 
 Jobs are allocated memory according to how many cores are requested, around 2.7 GB per task, so if your job need  more memory, request more cores accordingly. 
 
-See https://docs.cirrus.ac.uk/user-guide/batch/#serial-jobs for full details. 
+For further details, see the [Cirrus serial jobs documentation.](https://docs.cirrus.ac.uk/user-guide/batch/#serial-jobs)
 
 ## Globus 
 
@@ -45,7 +45,27 @@ See https://docs.cirrus.ac.uk/user-guide/batch/#serial-jobs for full details.
 
 ## Efficient use of Compute Nodes
 
-**TODO:** Add information here regarding importance of making sure nodes are being fully used to avoid unnecessary charging.  Remember if your job is using a compute node exclusively, then you will be charged for all cores irrespective of whether you are using all 288 or not.
+Cirrus nodes are much larger than Archer2 with around 2 times as many cores and 3 times as much memory: 
 
+|  | Archer2 | Cirrus |
+| :--- | :--- | :--- |
+| Cores per node | 128 | 288 |
+| Memory per node | 256 | 768 |
 
+Therefore your job should be running on around 2 times fewer nodes than on Archer2. 
 
+**Make sure your are using resoures efficiently. If your job is using a compute node exclusively, then you will be charged for all cores irrespective of whether you are using all 288 or not.**
+
+* If you don't need a full node for your job, then do not specify exclusive access. 
+
+* Generally for the UM, we want to use all the cores on the node, with 1 core per parallel task or thread. So make sure the number of MPI tasks multiplied by the number of OpenMP threads is a multiple of 288. For example, an MPI decomposition of 9x18 with 2 OMP threads fully uses all 288 cores on a node. 
+
+* For Cylc suites look in the `log/job` file to see what you have requested. You can see the `srun` command by looking in the `job.out` file. This can be useful for coupled jobs. 
+
+* Make sure you are not still requesting 128 cores/node.
+
+* If you want to run under-populated (running with fewer parallel tasks or threads than cores), make sure to space out the MPI tasks evenly across the node. This is the default, but we often specify `--distribution=block:block` which puts tasks next to each other on the node. In this case you also need to set `--cpus-per-task` to space out the tasks. 
+
+The Cirrus documentation has some [example submission scripts.](https://docs.cirrus.ac.uk/user-guide/batch/#example-parallel-job-submission-scripts)
+
+Contact the CMS helpdesk if you need further advice for your workflow. 
