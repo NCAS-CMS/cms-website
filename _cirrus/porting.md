@@ -17,13 +17,13 @@ Information will appear here as it becomes available.
 
 The following workflows have been updated for Cirrus.
 
-| Description         | UM version | Suite id        | Resolution | Resources               | Speed (SYPD) | Cost (CUs/SY) | Notes |
-| -----------         | ---------- | --------------- | ---------- | ----------------------- | ------------ | ------------- | ----- |
-| GAL9                | 13.8       | u-do527/cirrus  | N96        | 2 nodes: 16x18 x 2 OMP  | 8.65         | 6             |       | 
-| UKCM2 (GC5)         | 13.8       | u-dx690/cirrus  | N96-ORCA1  | 4 nodes: UM 16x18 x 2 OMP (2); NEMO: 142 MPI (1); XIOS: 8 MPI (1) | 9.68 | 10 | | 
-| UKESM1.1 AMIP       | 13.8       | u-dr799/cirrus  | N96        | 2 nodes: 18x16 x 2 OMP  | 5.37         | 9             |       | 
-| UKESM1.1 PI Control | 13.8       | u-dr681/cirrus  | N96-ORCA1  | 6 nodes: UM 18x16 x 2 OMP (4); NEMO: 288 MPI (1); XIOS: 8 MPI (1) | 7.98 | 18 | NEMO compiler flag update | 
-| UKESM1.1 Historical | 13.8       | u-dr682/cirrus  | N96-ORCA1  | "" | "" | "" | "" |
+| Description         | UM vn | Suite id        | Resolution | Resources                  | Speed<br>(SYPD) | Cost<br>(CUs/SY) | Notes |
+| :-----------        | :---- | :-------------- | :--------- | :----------------------    | ------------ | ------------- | ----- |
+| GAL9                | 13.8  | u-do527/cirrus  | N96        | 2 nodes:<br>16x18 MPI x 2 OMP     | 8.65         | 6             |       | 
+| UKCM2 (GC5)         | 13.8  | u-dx690/cirrus  | N96-ORCA1  | 4 nodes:<br>2 UM: 16x18 x 2 OMP<br>1 NEMO: 142 MPI<br>1 XIOS: 8 MPI | 9.68 | 10 | | 
+| UKESM1.1 AMIP       | 13.8  | u-dr799/cirrus  | N96        | 2 nodes:<br>18x16 MPI x 2 OMP     | 5.37         | 9             |       | 
+| UKESM1.1 PI Control | 13.8  | u-dr681/cirrus  | N96-ORCA1  | 6 nodes:<br>UM 4: 32x18 x 2 OMP<br>NEMO: 288 MPI (1)<br>XIOS: 8 MPI (1) | 7.98 | 18 | [NEMO compiler flag update]({{'/cirrus/porting/detailed.md#issue-with-nemo36-ocean' | relative_url }} | 
+| UKESM1.1 Historical | 13.8  | u-dr682/cirrus  | N96-ORCA1  | "" | "" | "" | "" |
  
 * Note, for example, u-do527/cirrus indicates the cirrus branch of u-do527.*
 
