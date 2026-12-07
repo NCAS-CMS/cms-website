@@ -8,6 +8,8 @@ breadcrumb: true
 
 This page provides additional specific information to supplement the [quick-start] guide.  Due to the many different configurations in use, it cannot cover all eventualities. You may also wish to take a look at the [list of ported suites]({{'/cirrus/porting.md#ported-um-workflows' | relative_url }})) for clues on how to update your suite.  Contact the CMS helpdesk if you require further advice. 
 
+Add table of contents or consider putting slurm directives into it's own page because it is getting long.
+
 ## Slurm directives 
 
 Changes made in the site file. 
@@ -135,24 +137,25 @@ We recommend you use one of the [template files](quick-start.md#cirrus-site-file
 
 ### Postproc directives 
 
+## Further information on Slurm directives
 
-### Explanation of the slurm directives 
+### Task placement
 
 ### Serial jobs 
 
-## Postproc 
+## Suite changes 
+
+### Postproc 
 
 Needed for pptransfer: 
 * Use head of branch 
-* For pp2.5 need to add in a branch 
+* For pp2.5 need to add in a branch
+
+globus setup - point to docs 
 
 UKESM nemo_tools branch
 
-globus
-
-## Troubleshooting 
-
-### Issue with NEMO3.6 ocean 
+### NEMO3.6 ocean 
 
 Suites using NEMO vn3.6 ocean require this update to the compiler flags: 
 
@@ -162,4 +165,19 @@ build-ocean.prop{fc.flags}[nemo/NEMOGCM/NEMO/OPA_SRC/IOM/iom_nf90.F90] = $fcflag
 ```
 
 If not included the suite will crash in the first timestep with an error in the ocean. 
+
+### Ozone redistribution 
+
+### Load-balancing 
+
+Driver branches 
+Suite changes 
+
+## Troubleshooting 
+
+### Cylc validation errors 
+
+Because of site file changes. 
+
+### Memory errors 
 
