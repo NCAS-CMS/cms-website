@@ -51,7 +51,7 @@ We have provided template files for some common workflows, stored under `~annett
 
 * Then rename the file as either `cirrus.cylc` or `cirrus.rc` depending on whether the other files under `site` have a `.cylc` or `.rc` suffix. 
 
-***Note:*** To check if these are suitable for your suite, compare your `archer2.cylc` or `archer2.rc` to the archer2 templates. If there isn't a suitable template file, follow the [detailed instructions](detailed#cirrus-site-file) for how to modify an Archer2 file for Cirrus, then follow the rest of the steps on this page. If you aren't sure, contact the CMS helpdesk for advice. 
+***Note:*** To check if these are suitable for your suite, compare your `archer2.cylc` or `archer2.rc` to the archer2 templates. If there isn't a suitable template file, follow the [detailed instructions](detailed#slurm-directives) for how to modify an Archer2 file for Cirrus, then follow the rest of the steps on this page. If you aren't sure, contact the CMS helpdesk for advice. 
 
 * Your suite may require some additional changes. For example, your suite may have some extra apps which need resource blocks. See the [detailed guide](detailed#serial-jobs) for advice on resources for serial jobs.
 
