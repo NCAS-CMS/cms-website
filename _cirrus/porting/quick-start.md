@@ -5,17 +5,22 @@ subheadline: Porting a UM suite to Cirrus
 permalink: '/cirrus/porting/quick-start/'
 breadcrumb: true
 ---
-The following should be appropriate for most UM vn13.x versions. Unfortunately as UM suites can be configured in multiple ways and there's no "standard" UM job configurations it cannot be guaranteed to work. If you have any problems please contact the CMS Helpdesk. 
 
-The steps required to convert an Archer2 suite into a Cirrus suite:
+These instructions should be appropriate for most UM vn13.x versions. 
 
- * Edit the `flow.cylc` file to add Cirrus.
- * Copy the template `cirrus` site file and update for your suite. 
- * Edit the metadata file to add Cirrus options.
- * Update the suite to use Cirrus and change the processor decomposition.
- * Update paths to files and optional configurations 
+UM suites can be configured in multiple ways, and there is no definitive standard UM job configuration, so this may not work for your workflow. If you have any problems please contact the CMS Helpdesk. 
 
-First, copy the suite you wish to run on ARCHER2, check it out and `cd` into its rose directory. Then, taking each of the above in turn:
+### Overview 
+
+There are multiple steps required to convert an Archer2 suite into a Cirrus suite:
+
+* Edit the `flow.cylc` file to add Cirrus.
+* Copy the template `cirrus` site file and update for your suite. 
+* Edit the metadata file to add Cirrus options.
+* Update the suite to use Cirrus and change the processor decomposition.
+* Update paths to input files, and optional configurations 
+
+First, copy the suite you wish to run on Cirrus, check it out and `cd` into its rose directory. Then, tackle each of the above in turn.
 
 ### flow.cylc
 
