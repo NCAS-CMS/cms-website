@@ -39,18 +39,20 @@ For further details, see the [Cirrus serial jobs documentation.](https://docs.ci
 
 ## Efficient use of Compute Nodes
 
-Cirrus nodes are much larger than Archer2 with around 2 times as many cores and 3 times as much memory: 
+Cirrus is a smaller machine than Archer2 with only 640 nodes. The nodes themselves are much larger, with around 2 times as many cores and 3 times as much memory: 
 
 |  | Archer2 | Cirrus |
 | :--- | :--- | :--- |
+| Total numnber of nodes | 5,860 | 640 |
+| Total number of cores | 750,080 | 184,320 |
 | Cores per node | 128 | 288 |
 | Memory per node | 256 | 768 |
 
-Therefore your job should be running on around 2 times fewer nodes than on Archer2. 
+Therefore your job should be running on around 2-3 times fewer nodes than on Archer2. 
 
 **Make sure your are using resoures efficiently. If your job is using a compute node exclusively, then you will be charged for all cores irrespective of whether you are using all 288 or not.**
 
-* If you don't need a full node for your job, then do not specify exclusive access. 
+* If you don't need a full node for your job, then do not specify exclusive access.
 
 * Generally for the UM, we want to use all the cores on the node, with 1 core per parallel task or thread. So make sure the number of MPI tasks multiplied by the number of OpenMP threads is a multiple of 288. For example, an MPI decomposition of 9x18 with 2 OMP threads fully uses all 288 cores on a node. 
 
