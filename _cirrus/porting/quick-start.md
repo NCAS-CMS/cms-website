@@ -6,7 +6,7 @@ permalink: '/cirrus/porting/quick-start/'
 breadcrumb: true
 ---
 
-These instructions should be appropriate for most UM vn13.x versions. UM suites can be configured in multiple ways, and there is no definitive standard UM job configuration, so this may not cover all the changes required for your workflow. See also the [detailed instructions](({{ '/cirrus/porting/detailed' | relative_url }})) for additional information. 
+These instructions should be appropriate for most UM vn13.x versions. UM suites can be configured in multiple ways, and there is no definitive standard UM job configuration, so this may not cover all the changes required for your workflow. See the [detailed instructions](detailed) for additional information. 
 
 If you have any problems please contact the CMS Helpdesk. 
 
@@ -54,6 +54,8 @@ We have provided template files for some common workflows, stored under `~annett
 ***Note:*** To check if these are suitable for your suite, compare your `archer2.cylc` or `archer2.rc` to the archer2 templates. If there isn't a suitable template file, follow the [detailed instructions](detailed#cirrus-site-file) for how to modify an Archer2 file for Cirrus, then follow the rest of the steps on this page. If you aren't sure, contact the CMS helpdesk for advice. 
 
 * Your suite may require some additional changes. For example, your suite may have some extra apps which need resource blocks. See the [detailed guide](detailed#serial-jobs) for advice on resources for serial jobs.
+
+***Note:*** If you wish to use ozone redistribuiton, [further changes will be required](detailed#ozone-redistribuition). 
 
 ### Metadata
 
@@ -138,8 +140,6 @@ There will be a warning triangle next to the **suite conf** section. We need to 
 * If your suite contains optional configuration override files for ARCHER2 (named `rose-app-archer2.conf`) you will need to copy these to `rose-app-cirrus.conf` and update as appropriate. To find all `rose-app-archer2.conf` files in your suite run:
    * `cd ~/roses/<suite-id>`
    * ` find . -name rose-app-archer2.conf -print`
-
-***Note:*** If your suite uses ozone redistribuiton, see the [detailed guide](detailed#ozone-redistribuition). 
 
 You should now be able to submit the workflow to Cirrus.
 
