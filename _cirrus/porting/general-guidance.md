@@ -24,7 +24,7 @@ Make sure you have the following line in your `~/.bash_profile` on Cirrus:
 
 ```
 # Setup environment for running the UM under Rose
-. /work/y07/shared/umshared/bin/rose-um-env-puma2
+. /epccfs/y07/shared/umshared/bin/rose-um-env-puma2
 ```
 
 ## Serial Nodes
