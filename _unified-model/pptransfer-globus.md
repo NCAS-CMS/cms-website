@@ -1,24 +1,23 @@
 ---
 layout: page-fullwidth
 title: Configuring PPTransfer using Globus
-subheadline: Data Transfer from ARCHER2 to JASMIN
+subheadline: Data Transfer from Cirrus to JASMIN
 permalink: '/unified-model/pptransfer-globus/'
 breadcrumb: true
 ---
-JASMIN will be retiring the current gridftp server (gridftp1.jasmin.ac.uk) in December 2024.
-This means that everyone will need to use [Globus](https://docs.globus.org/) for data transfers between ARCHER2 and JASMIN.
+Unified Model workflows on Cirrus are set up to use [Globus](https://docs.globus.org/) for data transfers to JASMIN.
 
-There is some initial setup to do, including authenticating to the ARCHER2 and JASMIN Globus endpoints (collections).  As with gridftp
+There is some initial setup to do, including authenticating to the Cirrus and JASMIN Globus endpoints (collections). The 
 authentication certificates are only valid for 30 days.  This means you will need to manually re-authenticate every 30 days
-to allow transfers to continue.
+to allow transfers to continue. We suggest putting
 
-The following instructions show how to register for and setup Globus, as well as authenticate to the ARCHER2 and JASMIN endpoints.
+The following instructions show how to register for and setup Globus, as well as authenticate to the Cirrus and JASMIN endpoints.
 
 Further information on Globus, including how to setup up one-off data transfers can be found here: https://docs.globus.org/
 
-### 1. Setting up Globus for ARCHER2
+### 1. Setting up Globus for Cirrus
 
-* [Setting up ARCHER2 Filesystems](https://docs.archer2.ac.uk/data-tools/globus/#setting-up-archer2-filesystems)
+* [Setting up Cirrus Filesystems](https://docs.cirrus.ac.uk/software-tools/globus/)
 
   Stop when you reach the section "Setting up the other end of the transfer".
 
@@ -32,13 +31,13 @@ Further information on Globus, including how to setup up one-off data transfers 
 * Load Globus module
 
   ```
-  ARCHER2> module load globus-cli/3.35.2
+  Cirrus> module load globus-cli
   ```
   
 * Login to Globus
 
   ```
-  ARCHER2> globus login
+  Cirrus> globus login
   ```
 
   Copy and paste the resulting url into your web browser and follow the instructions.
@@ -46,7 +45,7 @@ Further information on Globus, including how to setup up one-off data transfers 
   You should get similar to the following on successfully completion:
 
   ```
-  ARCHER2> globus login
+  Cirrus> globus login
   Please authenticate with Globus here:
   ------------------------------------
   https://auth.globus.org/v2/oauth2/authorize?client_id=6bc10e81-1f06-4b9d-8558-38f8df88617b&
@@ -75,49 +74,46 @@ Further information on Globus, including how to setup up one-off data transfers 
 
 * Check your identity:
   ```
-  ARCHER2> globus whoami
+  Cirrus> globus whoami
   For information on which identities are in session see
     globus session show
   rosalyn.hatcher@ncas.ac.uk@accounts.google.com
   ```
 
-* Check that your have both ARCHER2 and JASMIN linked identities
+* Check that your have both Cirrus and JASMIN linked identities
   ```
-  ARCHER2> globus whoami --linked-identities
+  Cirrus> globus whoami --linked-identities
   For information on which identities are in session see
-    globus session show
+  globus session show
+
   rosalyn.hatcher@ncas.ac.uk@accounts.google.com
-  ros@safe.archer2.ac.uk
   rshatcher@accounts.jasmin.ac.uk
+  ros@safe.epcc.ed.ac.uk
   ```
 
 ### 5. Run CLI-based check
 
 * Check everything is setup correctly by running a quick manual CLI-based check:
 
-  `ARCHER2> globus ls 3e90d018-0d05-461a-bbaf-aab605283d21:/~/`
+  `Cirrus> globus ls a9e34895-961f-4f59-9537-082aee6e2ea4:/n02/n02/<cirrus-username>`
 
-  Follow the instructions.
+  Replacing `<cirrus-username>` with your Cirrus username. Follow the instructions.
 
-* Once consent has been given run the command again and it should then list your `$HOME` directory.
+* Once consent has been given run the command again and it should then list your `$DATADIR` directory.
 
   ```
-  ARCHER2> globus ls 3e90d018-0d05-461a-bbaf-aab605283d21:/~/
-  23cab/
-  archer_home/
-  bin/
+  Cirrus> globus ls a9e34895-961f-4f59-9537-082aee6e2ea4:/n02/n02/ros
+  ARCHER2/
   cylc-run/
-  cylc-suites/
-  hpc-portal-backup/
-  output/
-  scripts/
-  software/
-  temp/
+  git/
+  u-da179/
+  u-dh413/
+  ukesm/
   ```
 
 * Repeat for JASMIN endpoint
    
-  `ARCHER2> globus ls a2f53b7f-1b4e-4dce-9b7c-349ae760fee0:/~/`
+  `Cirrus> globus ls a2f53b7f-1b4e-4dce-9b7c-349ae760fee0:/~/`
 
   Follow the instructions.
 
@@ -129,18 +125,18 @@ Further information on Globus, including how to setup up one-off data transfers 
 * Setup a symlink to your `.globus` directory
   
   ```
-  ARCHER2> cd /work/n02/n02/<archer2_username>
-  ARCHER2> ln -s ~/.globus .globus
+  Cirrus> cd /epccfs/n02/n02/<cirrus_username>
+  Cirrus> ln -s ~/.globus .globus
   ```
 * Check that the symlink has been setup correctly.  You should see similar to the following with your username in place of `ros` below:
 
   ```
-  ARCHER2-23cab> pwd
-  /work/n02/n02/ros
-  ARCHER2> ls -ld .globus
+  Cirrus> pwd
+  /epccfs/n02/n02/ros
+  Cirrus> ls -ld .globus
   lrwxrwxrwx 1 ros n02 25 Aug 20 16:37 .globus -> /home/n02/n02/ros/.globus/
   ```
-  If the symlink has not been created properly, please delete the `/work/n02/n02/<archer2_username>/.globus` directory and then redo the symlink command above.
+  If the symlink has not been created properly, please delete the `/epccfs/n02/n02/<archer2_username>/.globus` directory and then redo the symlink command above.
   
 You should now be setup to use Globus through a UM workflow.
 
