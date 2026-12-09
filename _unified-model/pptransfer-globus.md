@@ -120,23 +120,23 @@ Further information on Globus, including how to setup up one-off data transfers 
 * Rerun `globus ls a2f53b7f-1b4e-4dce-9b7c-349ae760fee0:/~/` and it should list your JASMIN home directory.
 
 
-### 6. Link .globus directory
+### 6. Move  & Symlink .globus directory
 
-* Setup a symlink to your `.globus` directory
+* To allow data transfers using Globus CLI from both the compute nodes and interactively on the login nodes.  
   
   ```
-  Cirrus> cd /epccfs/n02/n02/<cirrus_username>
-  Cirrus> ln -s ~/.globus .globus
+  Cirrus> cd /home/n02/n02/<cirrus_username>
+  Cirrus> mv .globus /epccfs/n02/n02/<cirrus_username>
+  Cirrus> ln -s /epccfs/n02/n02/<cirrus_username>/.globus .globus
   ```
 * Check that the symlink has been setup correctly.  You should see similar to the following with your username in place of `ros` below:
 
   ```
   Cirrus> pwd
-  /epccfs/n02/n02/ros
+  /home/n02/n02/ros
   Cirrus> ls -ld .globus
-  lrwxrwxrwx 1 ros n02 25 Aug 20 16:37 .globus -> /home/n02/n02/ros/.globus/
+  lrwxrwxrwx 1 ros n02 27 Dec  9 15:19 .globus -> /epccfs/n02/n02/ros/.globus/
   ```
-  If the symlink has not been created properly, please delete the `/epccfs/n02/n02/<archer2_username>/.globus` directory and then redo the symlink command above.
   
 You should now be setup to use Globus through a UM workflow.
 
