@@ -17,9 +17,11 @@ Changes made in the site file.
 Your suite will either have a `site/archer2.rc` or `site/archer2.cylc` file.
 Start by copying this to either `site/cirrus.rc` or `site/cirrus.cylc`. 
 
-We recommend you use one of the [template files](quick-start.md#cirrus-site-file) as a reference, and it may be useful to compare it to the Archer2 equivalent to illustrate the changes required. 
+We recommend to use one of the [template files](quick-start.md#cirrus-site-file) as a reference, even if it doesn't quite match your configuration. It may be useful to compare it to the Archer2 equivalent, to illustrate the changes required. 
 
 **Note:** For some model configurations, the archer2 and cirrus template files have changed quite a bit. In particular, the Jinja code at the top of the file that generates slurm directives for parallel jobs has been removed, and Jinja has been added to the resource sections instead. This mirrors the latest Met Office site file and having the resource calculations under the appropriate block makes it clearer to see how the directives are generated. Some of the Slurm directives have also had to be updated for Cirrus. 
+
+For an explanation of the recommended settings, see the [further information on Slurm directives](#further-information). 
 
 ### Jinja headers
 
@@ -79,10 +81,13 @@ We recommend you use one of the [template files](quick-start.md#cirrus-site-file
 
 ### Reconfiguration directives 
 
-* Update the section `[[RCF_RESOURCE]]` to be something like below (see caveats).  
+* Update the section `[[RCF_RESOURCE]]` to be something like the block below, replacing the equivalent settings.  
+
+Caveats: 
 * If your `rose-suite.conf` file does not use `MAIN_RCF_PROCX` and `MAIN_RCF_PROCY`, substitute with the appropriate variables (maybe `RCF_PROCX` and `RCF_PROCY`).
 * Keep the `inherit` line as before.
-* Keep the execution time limit as before. 
+* Keep the execution time limit as before.
+* Keep any other settings unrelated to the number of tasks and nodes.
 
 {% raw %}
 ~~~
@@ -108,10 +113,8 @@ We recommend you use one of the [template files](quick-start.md#cirrus-site-file
 
 ### Atmos-only UM directives 
 
-* Update section `[[ATM_RESOURCE]]` to look like the block below.
-* Check which variables your `rose-suite.conf` file uses. If these are not `MAIN_ATM_PROCX`, `MAIN_ATM_PROC_Y`, `MAIN_IOS_NPROC` and `MAIN_OMPTHR_ATM`, then substitute with the appropriate variables. 
-* Keep the `inherit` line as before.
-* Keep the execution time limit as before. 
+* Update section `[[ATM_RESOURCE]]` to look something like the block below.
+* Keep in mind the caveats that you may need to adjust variable names, and leave in settings unlrelated to the tasks and nodes. 
 
 {% raw %}
 ~~~
@@ -135,9 +138,51 @@ We recommend you use one of the [template files](quick-start.md#cirrus-site-file
 
 ### Coupled model directives 
 
-### Postproc directives 
+* Update section `[[UM_RESOURCE]]` to look something like the block below.
+* Make sure to remove any previous `ROSE_LAUNCHER_PREOPTS_UM` lines.
+* Keep in mind the caveats that you may need to adjust variable names, and leave in settings unlrelated to the tasks and nodes. 
 
-## Further information on Slurm directives
+```
+    [[UM_RESOURCE]]
+        [[[environment]]]
+            {% set TOTAL_MPI_TASKS_UM = (ATM_PROCX * ATM_PROCY + (IOS_NPROC if IOS_NPROC is defined else 0)) %}
+            {% set TOTAL_CPUS_UM = (TOTAL_MPI_TASKS_UM * OMPTHR_ATM) %}
+            {% set ATMOS_NODES = ((TOTAL_CPUS_UM / APPN)|round(0,"ceil")|int) %}
+            {% set ATMOS_MPIPROC_PN = ((TOTAL_MPI_TASKS_UM / ATMOS_NODES)|round(0,"ceil")|int) %}
+            {% set ATMOS_CPUS_PPROC = (((PPN/APPN) * OMPTHR_ATM)|round(0,"floor")|int) %}
+            ROSE_LAUNCHER_PREOPTS_UM = --het-group=0 --nodes={{ATMOS_NODES}} --ntasks={{TOTAL_MPI_TASKS_UM}} --tasks-per-node={{ATMOS_MPIPROC_PN}} --cpus-per-task={{ATMOS_CPUS_PPROC}} --hint=nomultithread --distribution=block:block --export=all,OMP_NUM_THREADS={{OMPTHR_ATM}},OMP_PLACES=cores
+```
+
+* Update the `[[NEMO_RESOURCE]]` section to look something like the block below.
+  
+```  
+    [[NEMO_RESOURCE]]
+        [[[environment]]]
+            {% set OCEAN_NODES = ((NEMO_NPROC / OPPN)|round(0,"ceil")|int) %}
+            {% set OCEAN_PPN = ((NEMO_NPROC / OCEAN_NODES)|round(0,"ceil")|int) %}
+            {% set OCEAN_CPUS_PPROC = ((PPN / OPPN)|round(0,"floor")|int) %}
+            ROSE_LAUNCHER_PREOPTS_NEMO = --het-group=1 --nodes={{OCEAN_NODES}} --ntasks={{NEMO_NPROC}} --tasks-per-node={{OCEAN_PPN}} --cpus-per-task={{OCEAN_CPUS_PPROC}} --hint=nomultithread --distribution=block:block --export=all,OMP_NUM_THREADS={{OMPTHR_OCN}},OMP_PLACES=cores
+            {% if XIOS_NPROC is defined and XIOS_NPROC > 0 %}
+              {% set XIOS_NODES = ((XIOS_NPROC / XPPN)|round(0,"ceil")|int) %}
+              {% set XIOS_CPUS_PPROC = ((PPN / XPPN)|round(0,"floor")|int) %}
+              ROSE_LAUNCHER_PREOPTS_XIOS = --het-group=2 --nodes={{XIOS_NODES}} --ntasks={{XIOS_NPROC}} --tasks-per-node={{XPPN}} --cpus-per-task={{XIOS_CPUS_PPROC}} --hint=nomultithread --distribution=block:block --export=all,OMP_NUM_THREADS=1
+            {% endif %}
+```
+
+* Finally edit the `[[COUPLE_RESOURCE]]` block to add in these lines. Again no need to update the other settings.
+
+```
+        {% set TOTAL_NODES = ATMOS_NODES+OCEAN_NODES %}
+        {% if XIOS_NPROC is defined and XIOS_NPROC > 0 %}
+          {% set TOTAL_NODES = TOTAL_NODES+XIOS_NODES %}
+        {% endif %}
+        [[[directives]]]
+            --nodes={{TOTAL_NODES}}
+```
+
+### Postproc settings
+
+## Further information
 
 ### Task placement
 
