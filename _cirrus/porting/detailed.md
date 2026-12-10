@@ -217,18 +217,29 @@ For exmple, if your task requested 30 GB of memory, try requesting 12 cores:
 </tr> 
 </table>
 
-## Further information
-
-
 ## Suite changes 
 
-### Postproc 
+### PPtransfer
 
-Needed for pptransfer: 
-* Use head of branch 
-* For pp2.5 need to add in a branch
+* You will need to setup globus for Cirrus - see instructions.
 
-globus setup - point to docs 
+Check your postproc branch is using the lastest version. 
+
+* In `app/fcm_make_pp/rose-app.conf`, remove the revision number for the archer2_jasmin branch, e.g.
+
+```diff
+- pp_sources=branches/dev/rosalynhatcher/postproc_2.4_archer2_jasmin_rewrite@5774
++ pp_sources=branches/dev/rosalynhatcher/postproc_2.4_archer2_jasmin_rewrite
+```
+  **Note:** This may be in an optional config file, under `opt/`
+
+If your suite uses postproc 2.5 then you will need to add one of these branches, depending on what revision your suite uses: 
+* `branches/dev/jonnyhtwilliams/r5812_cirrus_to_jasmin_globus`
+* `branches/dev/annetteosprey/r5734_cirrus_jasmin`
+
+* Set the pptransfer task to run on the login node by setting the platform to be `cirrus-bg`.
+
+### UKESM coupled
 
 UKESM nemo_tools branch
 
@@ -250,6 +261,8 @@ If not included the suite will crash in the first timestep with an error in the 
 Driver branches 
 Suite changes 
 
+## Further information on Slurm directives
+
 ## Troubleshooting 
 
 ### Cylc validation errors 
@@ -258,3 +271,4 @@ Because of site file changes.
 
 ### Memory errors 
 
+Add more tasks. For parallel or whole node jobs, fix the task placement 
