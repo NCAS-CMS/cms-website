@@ -8,7 +8,7 @@ breadcrumb: true
 
 This page provides additional specific information to supplement the [quick-start] guide.  Due to the many different configurations in use, it cannot cover all eventualities. You may also wish to take a look at the [list of ported suites]({{'/cirrus/porting.md#ported-um-workflows' | relative_url }})) for clues on how to update your suite.  Contact the CMS helpdesk if you require further advice. 
 
-Add table of contents or consider putting slurm directives into it's own page because it is getting long.
+***Do we need a table of contents?***
 
 ## Slurm directives 
 
@@ -77,7 +77,9 @@ For an explanation of the recommended settings, see the [further information on 
   
 * In section `[[HPC_SERIAL]] ` remove the lines containing `--partition=serial` and `--qos=serial`
   
-* Remove any occurrence of `--mem =`  For example in the section `[[UMBUILD_RESOURCE]]`
+* Remove any occurrence of `--mem =`  For example in the section `[[UMBUILD_RESOURCE]]`.
+  
+  **Note:** We now need to request extra cores to gain extra memory - see the [serial jobs section](#serial-jobs). 
 
 ### Reconfiguration directives 
 
@@ -186,13 +188,37 @@ Caveats:
 ~~~
 {% endraw %}
 
-### Postproc settings
+### Serial jobs
+
+If you have made the changes above to the `[[HPC_SERIAL]]` section, this will now give you 1 core on a shared node. 
+
+Previously we requested additional memory with the `--mem` flag. Now we need to request additional cores to get the extra memory (around 2.7 GB per core). We request cores with the `--ntasks` option. 
+
+For exmple, if your task requested 30 GB of memory, try requesting 12 cores: 
+
+<table> 
+<tr>
+<th>Archer2</th>
+<th>Cirrus</th>
+</tr>
+<tr> 
+<td><pre>
+[[POSTPROC_TRANSFORM_RESOURCE]]
+    inherit = POSTPROC_RESOURCE
+    [[[directives]]]
+        --mem=30Gb
+</pre></td>  
+<td><pre>
+[[POSTPROC_TRANSFORM_RESOURCE]]
+    inherit = POSTPROC_RESOURCE
+    [[[directives]]]
+        --ntasks = 12
+</pre></td>
+</tr> 
+</table>
 
 ## Further information
 
-### Task placement
-
-### Serial jobs 
 
 ## Suite changes 
 
