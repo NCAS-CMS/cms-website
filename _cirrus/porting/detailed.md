@@ -142,7 +142,8 @@ Caveats:
 * Make sure to remove any previous `ROSE_LAUNCHER_PREOPTS_UM` lines.
 * Keep in mind the caveats that you may need to adjust variable names, and leave in settings unlrelated to the tasks and nodes. 
 
-```
+{% raw %}
+~~~
     [[UM_RESOURCE]]
         [[[environment]]]
             {% set TOTAL_MPI_TASKS_UM = (ATM_PROCX * ATM_PROCY + (IOS_NPROC if IOS_NPROC is defined else 0)) %}
@@ -151,11 +152,13 @@ Caveats:
             {% set ATMOS_MPIPROC_PN = ((TOTAL_MPI_TASKS_UM / ATMOS_NODES)|round(0,"ceil")|int) %}
             {% set ATMOS_CPUS_PPROC = (((PPN/APPN) * OMPTHR_ATM)|round(0,"floor")|int) %}
             ROSE_LAUNCHER_PREOPTS_UM = --het-group=0 --nodes={{ATMOS_NODES}} --ntasks={{TOTAL_MPI_TASKS_UM}} --tasks-per-node={{ATMOS_MPIPROC_PN}} --cpus-per-task={{ATMOS_CPUS_PPROC}} --hint=nomultithread --distribution=block:block --export=all,OMP_NUM_THREADS={{OMPTHR_ATM}},OMP_PLACES=cores
-```
+~~~
+{% endraw %}
 
 * Update the `[[NEMO_RESOURCE]]` section to look something like the block below.
   
-```  
+{% raw %}
+~~~
     [[NEMO_RESOURCE]]
         [[[environment]]]
             {% set OCEAN_NODES = ((NEMO_NPROC / OPPN)|round(0,"ceil")|int) %}
@@ -167,18 +170,21 @@ Caveats:
               {% set XIOS_CPUS_PPROC = ((PPN / XPPN)|round(0,"floor")|int) %}
               ROSE_LAUNCHER_PREOPTS_XIOS = --het-group=2 --nodes={{XIOS_NODES}} --ntasks={{XIOS_NPROC}} --tasks-per-node={{XPPN}} --cpus-per-task={{XIOS_CPUS_PPROC}} --hint=nomultithread --distribution=block:block --export=all,OMP_NUM_THREADS=1
             {% endif %}
-```
+~~~
+{% endraw %}
 
 * Finally edit the `[[COUPLE_RESOURCE]]` block to add in these lines. Again no need to update the other settings.
 
-```
+{% raw %}
+~~~
         {% set TOTAL_NODES = ATMOS_NODES+OCEAN_NODES %}
         {% if XIOS_NPROC is defined and XIOS_NPROC > 0 %}
           {% set TOTAL_NODES = TOTAL_NODES+XIOS_NODES %}
         {% endif %}
         [[[directives]]]
             --nodes={{TOTAL_NODES}}
-```
+~~~
+{% endraw %}
 
 ### Postproc settings
 
